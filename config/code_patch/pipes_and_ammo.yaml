@@ -1,0 +1,105 @@
+gml_GlobalScript_checkBelow:
+  - type: findreplacetrim
+    find: |-
+      function checkBelow()
+      {
+          if (vspd < 0)
+              return false;
+          
+          return place_meeting(x, y + 1, obj_floor) || (place_meeting(x, y + 1, obj_jumpthru) && !place_meeting(x, y, obj_jumpthru));
+      }
+    code: |-
+      function checkBelow()
+      {
+          if (vspd < 0)
+              return false;
+          
+          return place_meeting(x, y + 1, obj_floor) || (place_meeting(x, y + 1, obj_jumpthru) && !place_meeting(x, y, obj_jumpthru)) || (place_meeting(x, y + 1, o01_PipeVert) && !place_meeting(x, y, o01_PipeVert));
+      }
+
+gml_Object_o01_ButtonBlue_Step_0:
+  - type: findreplacetrim
+    find: |-
+      if (stepped && checkCount == 0)
+      {
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor))
+          {
+              scrSfx(sfx_select07, 69);
+              stepped = false;
+              o01_Game.blue = false;
+          }
+      }
+    code: |-
+      if (stepped && checkCount == 0)
+      {
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y, o01_RifleShot))
+          {
+              scrSfx(sfx_select07, 69);
+              stepped = false;
+              o01_Game.blue = false;
+          }
+      }
+      var _shot = instance_place(x, y, o01_RifleShot);
+      if (instance_exists(_shot))
+      {
+          _shot.alarm[0] = -1;
+          _shot.speed = 0;
+      }
+
+gml_Object_o01_ButtonGreen_Step_0:
+  - type: findreplacetrim
+    find: |-
+      if (stepped && checkCount == 0)
+      {
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor))
+          {
+              scrSfx(sfx_select07, 69);
+              stepped = false;
+              o01_Game.green = false;
+          }
+      }
+    code: |-
+      if (stepped && checkCount == 0)
+      {
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y, o01_RifleShot))
+          {
+              scrSfx(sfx_select07, 69);
+              stepped = false;
+              o01_Game.green = false;
+          }
+      }
+      var _shot = instance_place(x, y, o01_RifleShot);
+      if (instance_exists(_shot))
+      {
+          _shot.alarm[0] = -1;
+          _shot.speed = 0;
+      }
+
+gml_Object_o01_ButtonYellow_Step_0:
+  - type: findreplacetrim
+    find: |-
+      if (stepped && checkCount == 0)
+      {
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor))
+          {
+              scrSfx(sfx_select07, 69);
+              stepped = false;
+              o01_Game.yellow = false;
+          }
+      }
+    code: |-
+      if (stepped && checkCount == 0)
+      {
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y, o01_RifleShot))
+          {
+              scrSfx(sfx_select07, 69);
+              stepped = false;
+              o01_Game.yellow = false;
+          }
+      }
+      var _shot = instance_place(x, y, o01_RifleShot);
+      if (instance_exists(_shot))
+      {
+          _shot.alarm[0] = -1;
+          _shot.speed = 0;
+      }
