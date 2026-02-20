@@ -1,20 +1,48 @@
-gml_GlobalScript_checkBelow:
+gml_Object_o01__AmmoCrate_Create_0:
+  - type: append
+    code: |-
+      onButton = false;
+
+gml_Object_o01__AmmoCrate_Step_0:
   - type: findreplacetrim
     find: |-
-      function checkBelow()
+      var landed = false;
+      var obj = instance_place(x, y + max(1, vspeed), obj_floor);
+      
+      if (instance_exists(obj))
       {
-          if (vspd < 0)
-              return false;
-          
-          return place_meeting(x, y + 1, obj_floor) || (place_meeting(x, y + 1, obj_jumpthru) && !place_meeting(x, y, obj_jumpthru));
+          landed = true;
+          vspeed = 0;
+          y = obj.y - 8;
       }
     code: |-
-      function checkBelow()
+      var landed = false;
+      var obj = instance_place(x, y + max(1, vspeed), obj_floor);
+      
+      if (instance_exists(obj))
       {
-          if (vspd < 0)
-              return false;
-          
-          return place_meeting(x, y + 1, obj_floor) || (place_meeting(x, y + 1, obj_jumpthru) && !place_meeting(x, y, obj_jumpthru)) || (place_meeting(x, y + 1, o01_PipeVert) && !place_meeting(x, y, o01_PipeVert));
+          landed = true;
+          vspeed = 0;
+          y = obj.y - 8;
+      }
+      
+      var _btn = instance_place(x, y + max(8, vspeed), o01_Button);
+      if (!landed && instance_exists(_btn))
+      {
+          landed = true;
+          vspeed = 0;
+          y = _btn.y - 8;
+      }
+      
+      if (instance_exists(_btn) && !onButton)
+      {
+          onButton = true;
+          _btn.stepped = true;
+          _btn.checkCount = _btn.checkCountMax;
+      }
+      else if (!instance_exists(_btn))
+      {
+          onButton = false;
       }
 
 gml_Object_o01_ButtonBlue_Step_0:
@@ -32,18 +60,12 @@ gml_Object_o01_ButtonBlue_Step_0:
     code: |-
       if (stepped && checkCount == 0)
       {
-          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y, o01_RifleShot))
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y + 8, o01__AmmoCrate))
           {
               scrSfx(sfx_select07, 69);
               stepped = false;
               o01_Game.blue = false;
           }
-      }
-      var _shot = instance_place(x, y, o01_RifleShot);
-      if (instance_exists(_shot))
-      {
-          _shot.alarm[0] = -1;
-          _shot.speed = 0;
       }
 
 gml_Object_o01_ButtonGreen_Step_0:
@@ -61,18 +83,12 @@ gml_Object_o01_ButtonGreen_Step_0:
     code: |-
       if (stepped && checkCount == 0)
       {
-          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y, o01_RifleShot))
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y + 8, o01__AmmoCrate))
           {
               scrSfx(sfx_select07, 69);
               stepped = false;
               o01_Game.green = false;
           }
-      }
-      var _shot = instance_place(x, y, o01_RifleShot);
-      if (instance_exists(_shot))
-      {
-          _shot.alarm[0] = -1;
-          _shot.speed = 0;
       }
 
 gml_Object_o01_ButtonYellow_Step_0:
@@ -90,16 +106,10 @@ gml_Object_o01_ButtonYellow_Step_0:
     code: |-
       if (stepped && checkCount == 0)
       {
-          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y, o01_RifleShot))
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y + 8, o01__AmmoCrate))
           {
               scrSfx(sfx_select07, 69);
               stepped = false;
               o01_Game.yellow = false;
           }
-      }
-      var _shot = instance_place(x, y, o01_RifleShot);
-      if (instance_exists(_shot))
-      {
-          _shot.alarm[0] = -1;
-          _shot.speed = 0;
       }

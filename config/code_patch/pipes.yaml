@@ -1,0 +1,18 @@
+gml_GlobalScript_checkBelow:
+  - type: findreplacetrim
+    find: |-
+      function checkBelow()
+      {
+          if (vspd < 0)
+              return false;
+          
+          return place_meeting(x, y + 1, obj_floor) || (place_meeting(x, y + 1, obj_jumpthru) && !place_meeting(x, y, obj_jumpthru));
+      }
+    code: |-
+      function checkBelow()
+      {
+          if (vspd < 0)
+              return false;
+          
+          return place_meeting(x, y + 1, obj_floor) || (place_meeting(x, y + 1, obj_jumpthru) && !place_meeting(x, y, obj_jumpthru)) || (place_meeting(x, y + 1, o01_PipeVert) && !place_meeting(x, y, o01_PipeVert));
+      }
