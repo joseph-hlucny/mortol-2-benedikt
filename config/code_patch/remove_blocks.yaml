@@ -1,0 +1,5 @@
+gml_Object_o01_Game_Create_0:
+  - type: append
+    code: |-
+      instance_destroy(155153);
+      instance_destroy(155154);
