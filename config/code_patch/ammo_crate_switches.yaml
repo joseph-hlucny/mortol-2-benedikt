@@ -17,21 +17,22 @@ gml_Object_o01__AmmoCrate_Step_0:
       }
     code: |-
       var landed = false;
+      var _btn = instance_place(x, y + max(8, vspeed), o01_Button);
+      
+      if (instance_exists(_btn))
+      {
+          landed = true;
+          vspeed = 0;
+          y = _btn.y;
+      }
+      
       var obj = instance_place(x, y + max(1, vspeed), obj_floor);
       
-      if (instance_exists(obj))
+      if (!landed && instance_exists(obj))
       {
           landed = true;
           vspeed = 0;
           y = obj.y - 8;
-      }
-      
-      var _btn = instance_place(x, y + max(8, vspeed), o01_Button);
-      if (!landed && instance_exists(_btn))
-      {
-          landed = true;
-          vspeed = 0;
-          y = _btn.y - 8;
       }
       
       if (instance_exists(_btn) && !onButton)
@@ -60,7 +61,7 @@ gml_Object_o01_ButtonBlue_Step_0:
     code: |-
       if (stepped && checkCount == 0)
       {
-          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y + 8, o01__AmmoCrate))
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y - 1, o01__AmmoCrate))
           {
               scrSfx(sfx_select07, 69);
               stepped = false;
@@ -83,7 +84,7 @@ gml_Object_o01_ButtonGreen_Step_0:
     code: |-
       if (stepped && checkCount == 0)
       {
-          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y + 8, o01__AmmoCrate))
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y - 1, o01__AmmoCrate))
           {
               scrSfx(sfx_select07, 69);
               stepped = false;
@@ -106,7 +107,7 @@ gml_Object_o01_ButtonYellow_Step_0:
     code: |-
       if (stepped && checkCount == 0)
       {
-          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y + 8, o01__AmmoCrate))
+          if (!instance_place(x, y - 1, o01__Player) && !instance_place(x, y - 1, obj_floor) && !instance_place(x, y - 1, o01__AmmoCrate))
           {
               scrSfx(sfx_select07, 69);
               stepped = false;
