@@ -1,2 +1,2 @@
-Jopidia
+Freakish
 Fixes unwinnable character combos in the BENEDIKT terminal code mode of Mortol 2.
