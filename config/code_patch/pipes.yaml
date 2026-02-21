@@ -1,3 +1,17 @@
+gml_GlobalScript_scr01_Sacrifice:
+  - type: findreplacetrim
+    find: |-
+      scrSfx(sfx_grind00, 71);
+      instance_create(round((x - 8) / 16) * 16, floor((y + 8) / 16) * 16, o01_PipeVert);
+    code: |-
+      scrSfx(sfx_grind00, 71);
+      var _px = round((x - 8) / 16) * 16;
+      var _py = floor((y + 8) / 16) * 16;
+      var _old = instance_place(_px, _py, o01_PipeVert);
+      if (instance_exists(_old))
+          instance_destroy(_old);
+      instance_create(_px, _py, o01_PipeVert);
+
 gml_GlobalScript_checkBelow:
   - type: findreplacetrim
     find: |-
